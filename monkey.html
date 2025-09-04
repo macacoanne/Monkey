@@ -1,0 +1,163 @@
+<html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css" />
+  <title>Monkey Monitoria</title>
+</head>
+<body>
+ <title>Monkey Monitoria</title>
+  <!-- Tela Inicial -->
+  <div class="container" id="inicio-container">
+    <img src="louco.png" alt="Logo da Escola">
+    <button onclick="showLogin()">Monitoria</button>
+  </div>
+
+  <!-- Tela de Login -->
+  <div class="container hidden" id="login-container">
+   <img src="macaco.png" alt="Monkey" width="160">
+    <h2>LOGIN</h2>
+    <input type="email" id="login-email" placeholder="Digite seu email">
+    <input type="password" id="login-senha" placeholder="Digite sua senha">
+    <button onclick="login()">Entrar</button>
+    <p>Ainda não tem conta? <a href="#" onclick="showCadastro()">Cadastre-se</a></p>
+  </div>
+
+  <!-- Tela de Cadastro -->
+  <div class="container hidden" id="cadastro-container">
+    <img src="macaco.png" alt="Monkey" width="160">
+    <h2>CADASTRO</h2>
+    <input type="text" id="cadastro-nome" placeholder="Digite seu nome">
+    <input type="email" id="cadastro-email" placeholder="Digite seu email">
+    <input type="password" id="cadastro-senha" placeholder="Digite sua senha">
+    <input type="password" id="cadastro-confirma" placeholder="Confirmar senha">
+    <button onclick="cadastrar()">Cadastrar</button>
+    <p>Já tem conta? <a href="#" onclick="showLogin()">Entrar</a></p>
+  </div>
+
+  <!-- Tela de Cursos -->
+<div class="hidden" id="cursos-container">
+
+  <div class="user-info">
+  <div class="user-photo-wrapper">
+    <img id="user-photo" src="e47983e7-50bf-429b-9ecd-a6c66777acd5.png" alt="Usuário" class="user-icon">
+    <button id="change-photo-btn" title="Mudar foto">+</button>
+    <input type="file" id="photo-input" accept="image/*" style="display:none" />
+  </div>
+  <span id="user-nome"></span>
+  <button id="close-user-info" title="Fechar usuário">sair</button>
+</div>
+
+  <div class="curso-card"  onclick="abrirTurmas('info-basic.html')">
+    <img src="infb.png" alt="Info Basic">
+  </div> 
+
+  <div class="curso-card"  onclick="abrirTurmas('info-kids.html')">
+    <img src="infk.png" alt="Info Kids">
+  </div>
+
+  <div class="curso-card" onclick="abrirTurmas('desing-kids.html')">
+    <img src="designk.png" alt="Design Kids">
+  </div>
+
+  <div class="curso-card" onclick="abrirTurmas('draw-animes.html')">
+    <img src="drawa.png" alt="Draw Animes">
+  </div>
+
+  <div class="curso-card" onclick="abrirTurmas('draw-kids.html')">
+    <img src="drawk.png" alt="Draw Kids">
+  </div>
+
+  <div class="curso-card" onclick="abrirTurmas('proo.html')">
+    <img src="pro.png" alt="Projetos">
+  </div>
+</div>
+
+  <script>
+    function showLogin() {
+      document.getElementById("inicio-container").classList.add("hidden");
+      document.getElementById("cadastro-container").classList.add("hidden");
+      document.getElementById("login-container").classList.remove("hidden");
+    }
+
+    function showCadastro() {
+      document.getElementById("login-container").classList.add("hidden");
+      document.getElementById("cadastro-container").classList.remove("hidden");
+    }
+
+    function cadastrar() {
+      let nome = document.getElementById("cadastro-nome").value;
+      let email = document.getElementById("cadastro-email").value;
+      let senha = document.getElementById("cadastro-senha").value;
+      let confirma = document.getElementById("cadastro-confirma").value;
+
+      if (senha !== confirma) {
+        alert("As senhas não coincidem!");
+        return;
+      }
+
+      localStorage.setItem("usuario", JSON.stringify({nome, email, senha}));
+      alert("Cadastro realizado com sucesso!");
+      showLogin();
+    }
+
+  document.getElementById('change-photo-btn').addEventListener('click', () => {
+  document.getElementById('photo-input').click();
+});
+
+document.getElementById('photo-input').addEventListener('change', (event) => {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const photoDataUrl = e.target.result;
+      document.getElementById('user-photo').src = photoDataUrl;
+
+      // Salvar no localStorage para manter a foto
+      let usuario = JSON.parse(localStorage.getItem('usuario')) || {};
+      usuario.foto = photoDataUrl;
+      localStorage.setItem('usuario', JSON.stringify(usuario));
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+function login() {
+  let email = document.getElementById("login-email").value;
+  let senha = document.getElementById("login-senha").value;
+  let usuario = JSON.parse(localStorage.getItem("usuario"));
+
+  if (usuario && usuario.email === email && usuario.senha === senha) {
+    document.getElementById("login-container").classList.add("hidden");
+    document.getElementById("cursos-container").classList.remove("hidden");
+    document.getElementById("user-nome").innerText = usuario.nome;
+
+    if (usuario.foto) {
+      document.getElementById('user-photo').src = usuario.foto;
+    } else {
+      document.getElementById('user-photo').src = "e47983e7-50bf-429b-9ecd-a6c66777acd5.png";
+    }
+  } else {
+    alert("Email ou senha incorretos!");
+  }
+}
+
+document.getElementById('close-user-info').addEventListener('click', () => {
+  // Aqui pode ser para fechar o user-info ou voltar para tela inicial
+  document.getElementById("cursos-container").classList.add("hidden");
+  document.getElementById("inicio-container").classList.remove("hidden");
+});
+
+function logout() {
+  document.getElementById("cursos-container").classList.add("hidden");
+  document.getElementById("inicio-container").classList.remove("hidden");
+  document.getElementById("login-email").value = "";
+  document.getElementById("login-senha").value = "";
+}
+
+    function abrirTurmas(pagina) {
+      window.location.href = pagina;
+    }
+  </script>
+
+
+</body></html>
